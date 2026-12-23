@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的主页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card">
+    <div class="avatar">🌱</div>
+    <h1>你好，我是 <span class="name">Your Name</span></h1>
+    <p class="typing"><span id="typed"></span><span class="cursor">|</span></p>
+
+    <div class="tags">
+      <span class="tag">🚀 爱折腾</span>
+      <span class="tag">💻 写代码</span>
+      <span class="tag">📷 爱摄影</span>
+      <span class="tag">🎮 打游戏</span>
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/" target="_blank" class="btn">GitHub</a>
+      <a href="mailto:me@example.com" class="btn">邮箱</a>
+    </div>
+  </main>
+
+  <footer>Made with ❤️ · Hosted on GitHub Pages</footer>
+
+  <script>
+    const words = ["一名爱折腾的开发者", "欢迎来到我的小站", "今天也要元气满满"];
+    let wi = 0, ci = 0, del = false;
+    function tick() {
+      const w = words[wi];
+      ci += del ? -1 : 1;
+      document.getElementById('typed').textContent = w.slice(0, ci);
+      let d = del ? 60 : 130;
+      if (!del && ci === w.length) { d = 1600; del = true; }
+      else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; d = 400; }
+      setTimeout(tick, d);
+    }
+    tick();
+  </script>
+</body>
+</html>
